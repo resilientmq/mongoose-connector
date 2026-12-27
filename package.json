@@ -1,6 +1,6 @@
 {
   "name": "@resilientmq/mongoose-connector",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "MongoDB inbox and outbox persistence for ResilientMQ through Mongoose",
   "type": "module",
   "sideEffects": false,
@@ -66,9 +66,9 @@
   "devDependencies": {
     "@resilientmq/core": "^3.0.0",
     "@types/node": "^24.10.0",
-    "@vitest/coverage-v8": "^4.1.11",
+    "@vitest/coverage-v8": "^4.1.12",
     "mongoose": "^9.9.4",
     "typescript": "^6.0.0",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   }
 }
