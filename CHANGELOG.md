@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-27
+
+### Security
+
+- Update the development dependencies with known vulnerabilities:
+  `vite`, `vitest`, `esbuild`, `mongodb` and `semver`.
+- No change in the published code or in its dependencies.
+
 ## [3.0.0] - 2026-08-28
 
 ### Added
@@ -37,7 +45,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Create a missing package version tag after successful `master` CI and
   explicitly dispatch the OIDC release workflow from that tag.
-
 
 ### Changed
 
