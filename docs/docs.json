@@ -1,5 +1,10 @@
 {
   "kind": "package",
+  "standard": {
+    "external": [
+      "technical"
+    ]
+  },
   "slug": "resilientmq-mongoose-connector",
   "title": {
     "en": "ResilientMQ Mongoose connector",

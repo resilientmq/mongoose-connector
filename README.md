@@ -8,11 +8,12 @@ npm install @resilientmq/core@^3 mongoose @resilientmq/mongoose-connector@^3
 
 ## Documentation
 
-- [Documentation](docs/en/index.md) ([Spanish](docs/es/index.md))
-- [First use](docs/en/getting-started/first-use.md)
-- [Choose a connector](docs/en/guides/choose-a-connector.md)
-- [API](docs/en/reference/api.md) and [data model](docs/en/reference/data-model.md)
-- [Compatibility and release lines](docs/en/reference/compatibility.md)
+- [Documentation](https://docs.didactika.org/en/packages/resilientmq-mongoose-connector/) ([Spanish](https://docs.didactika.org/es/packages/resilientmq-mongoose-connector/))
+- [First use](https://docs.didactika.org/en/packages/resilientmq-mongoose-connector/getting-started/first-use/)
+- [Choose a connector](https://docs.didactika.org/en/packages/resilientmq-mongoose-connector/guides/choose-a-connector/)
+- [API](https://docs.didactika.org/en/packages/resilientmq-mongoose-connector/reference/api/) and [data model](https://docs.didactika.org/en/packages/resilientmq-mongoose-connector/reference/data-model/)
+- [Compatibility and release lines](https://docs.didactika.org/en/packages/resilientmq-mongoose-connector/reference/compatibility/)
+- [Technical documentation](https://docs.didactika.org/en/packages/resilientmq-mongoose-connector/technical/)
 - [Changelog](CHANGELOG.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md), [CI and publishing](.github/workflows/README.md)
 
 ## Development

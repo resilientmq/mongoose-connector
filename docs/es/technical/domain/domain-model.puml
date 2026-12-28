@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+hide circle
+skinparam linetype polyline
+top to bottom direction
+class "Documento de evento" as Document {
+  messageId
+  status
+  payload
+}
+class "Documento de inbox" as Inbox {
+  serviceId
+  attempt
+  completedAt
+}
+class "Documento de outbox" as Outbox {
+  attempt
+  nextAttemptAt
+  publishedAt
+}
+class "Lease" as Lease {
+  instanceId
+  fencingToken
+  leaseExpiresAt
+}
+Document <|-down- Inbox
+Document <|-down- Outbox
+Inbox "1" -down- "0..1" Lease
+Outbox "1" -down- "0..1" Lease
+@enduml
