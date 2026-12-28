@@ -1,8 +1,6 @@
 # Contributing
 
-Create focused branches from the compatibility line being changed. A change for
-core 1 must target `release/core-1.x`; core 2 and core 3 changes target their
-matching release branches.
+Create focused branches from `master` and open pull requests against it.
 
 Before opening a pull request, run:
 
