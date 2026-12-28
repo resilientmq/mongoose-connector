@@ -1,0 +1,23 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Developer" as A_Developer
+
+rectangle "resilientmq-mongoose-connector" {
+  package "Persistence" {
+    usecase "Consume with a stored inbox" as UC_consumeWithInbox
+    usecase "Publish with a stored outbox" as UC_publishWithOutbox
+    usecase "Use your own model" as UC_useOwnModel
+    usecase "Create the indexes" as UC_createIndexes
+  }
+}
+
+A_Developer --> UC_consumeWithInbox
+A_Developer --> UC_publishWithOutbox
+A_Developer --> UC_useOwnModel
+A_Developer --> UC_createIndexes
+
+@enduml

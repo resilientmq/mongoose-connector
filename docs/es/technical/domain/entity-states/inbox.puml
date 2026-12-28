@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+hide empty description
+top to bottom direction
+state "RECEIVED" as Received
+state "PROCESSING" as Processing
+state "RETRY" as Retry
+state "DONE" as Done
+state "ERROR" as Failed
+[*] -down-> Processing : reserva
+Received -right-> Processing : reserva
+Processing -down-> Done : éxito
+Processing -down-> Failed : fallo definitivo
+Processing -right-> Retry : fallo
+Retry -up-> Processing : reserva
+Done -down-> [*]
+Failed -down-> [*]
+@enduml

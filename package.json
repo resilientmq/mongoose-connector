@@ -16,6 +16,7 @@
   "files": [
     "dist",
     "docs",
+    "!docs/*/technical",
     "CHANGELOG.md",
     "README.md",
     "LICENSE"

@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+top to bottom direction
+rectangle "Your application" as App
+rectangle "MongooseConnector" as Connector
+rectangle "Consumer and publisher\n(@resilientmq/core)" as Core
+rectangle "GenericMongooseStore" as Store
+rectangle "getEventModel" as Model
+rectangle "MongoConnection" as Connection
+database "MongoDB" as Db
+App -down-> Connector
+Connector -down-> Core
+Connector -down-> Connection
+Connector -down-> Model
+Core -down-> Store
+Store -down-> Model
+Model -down-> Db
+Connection -down-> Db
+@enduml
