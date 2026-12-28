@@ -1,4 +1,5 @@
 import mongoose, {type ConnectOptions} from 'mongoose';
+import type {MongoDisconnectOptions} from '../types/index.js';
 
 /** Coordinates one shared Mongoose connection and concurrent startup calls. */
 export class MongoConnection {
@@ -27,10 +28,11 @@ export class MongoConnection {
     }
 
     /** Waits for startup and disconnects an active client. */
-    async disconnect(): Promise<void> {
+    async disconnect(options: MongoDisconnectOptions = {}): Promise<void> {
         if (this.connectPromise) await this.connectPromise;
         if (this.mongooseClient.connection.readyState === 0) return;
-        await this.mongooseClient.disconnect();
+        if (options.keepOtherConnections) await this.mongooseClient.connection.close();
+        else await this.mongooseClient.disconnect();
     }
 
     /** Indicates whether Mongoose reports an active connection. */

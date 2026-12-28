@@ -38,7 +38,7 @@ If Mongoose is already connected, `connect()` uses that connection and ignores `
 | `GenericMongooseStore` | `new GenericMongooseStore(model, serializer?)`, the store |
 | `StandardEventSerializer` | The default serializer class |
 | `DefaultEventSerializer` | A shared instance of it |
-| `MongoConnection` | Connection manager: `getInstance()`, `connect(uri, options?)`, `disconnect()`, `status`, `client`. `new MongoConnection(mongoose)` accepts another instance |
+| `MongoConnection` | Connection manager: `getInstance()`, `connect(uri, options?)`, `disconnect({keepOtherConnections?})`, `status`, `client`. `new MongoConnection(mongoose)` accepts another instance |
 
 ## `GenericMongooseStore`
 

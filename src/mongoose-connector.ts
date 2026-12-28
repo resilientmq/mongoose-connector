@@ -80,7 +80,10 @@ export class MongooseConnector {
             await this.publisher.disconnect();
             this.publisher = undefined;
         }
-        await this.mongoConnection.disconnect();
+        const {keepOtherConnections} = this.config.mongo;
+        await this.mongoConnection.disconnect(
+            keepOtherConnections === undefined ? undefined : {keepOtherConnections}
+        );
     }
 
     private createStore(

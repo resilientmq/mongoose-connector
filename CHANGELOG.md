@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-28
+
+### Added
+
+- `mongo.keepOtherConnections` and `MongoConnection.disconnect({keepOtherConnections})`
+  to close only the default connection. The default stays `false`, which closes
+  every connection of the Mongoose client.
+
+### Fixed
+
+- Accept `debug` in the `logLevel` type.
+
 ### Documentation
 
 - Rewrite the documentation under `docs/`, in English and Spanish, and shorten the README.
