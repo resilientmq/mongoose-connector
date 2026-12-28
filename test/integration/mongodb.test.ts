@@ -178,6 +178,29 @@ integration('MongoDB integration', () => {
         })).resolves.toBe(true);
     });
 
+    it('claims an event published again with the content stored first', async () => {
+        const first: EventMessage = {
+            messageId: 'republished',
+            type: 'order.created',
+            routingKey: 'order.created',
+            payload: {total: 1},
+            status: 'PENDING_PUBLICATION'
+        };
+        const second: EventMessage = {...first, routingKey: 'order.changed', payload: {total: 2}};
+        await expect(store.saveEventIfNotExists(first)).resolves.toBe(true);
+        await expect(store.saveEventIfNotExists(second)).resolves.toBe(false);
+
+        const claim = await store.claimPublishEvent({
+            event: second,
+            serviceId: 'orders-publisher',
+            instanceId: 'publisher-1',
+            leaseDurationMs: 1_000,
+            now: 40_000
+        });
+
+        expect(claim?.event).toMatchObject({routingKey: 'order.created', payload: {total: 1}});
+    });
+
     it('partitions outbox claims across replicas and recovers expired ownership', async () => {
         const events = Array.from({length: 48}, (_, index): EventMessage => ({
             messageId: `outbox-race-${index}`,

@@ -181,7 +181,7 @@ export class GenericMongooseStore implements ConsumerEventStore, DistributedPubl
         return result.matchedCount === 1;
     }
 
-    /** Atomically claims one known pending or expired outbox event. */
+    /** Atomically claims one known pending or expired outbox event, and returns it as stored. */
     async claimPublishEvent(request: PublishEventClaimRequest): Promise<ClaimedPublishEvent | null> {
         const fencingToken = randomUUID();
         const leaseExpiresAt = request.now + request.leaseDurationMs;
@@ -193,7 +193,7 @@ export class GenericMongooseStore implements ConsumerEventStore, DistributedPubl
             this.outboxClaimUpdate(request, fencingToken, leaseExpiresAt),
             {returnDocument: 'after'}
         ).exec();
-        return claimed ? {event: request.event, fencingToken, leaseExpiresAt} : null;
+        return claimed ? {event: this.deserialize(claimed), fencingToken, leaseExpiresAt} : null;
     }
 
     /** Claims a bounded outbox batch without sharing documents across replicas. */

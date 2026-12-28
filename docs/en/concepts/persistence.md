@@ -21,6 +21,8 @@ A claim is one `findOneAndUpdate` with upsert. It inserts a new event as `PROCES
 
 ## Outbox
 
+The first content saved under a `messageId` wins. Publishing it again while it is pending sends the stored event, also in the direct publication.
+
 A claim changes an event to `PUBLISHING`. It can take `PENDING_PUBLICATION` and `PUBLICATION_ERROR` events whose `nextAttemptAt` has passed, and `PUBLISHING` events with an expired lease. A pass claims one document at a time, oldest first by `nextAttemptAt` and `createdAt`.
 
 A confirm moves the event to `PUBLISHED`. A failure moves it to `PUBLICATION_ERROR` with the next attempt time.

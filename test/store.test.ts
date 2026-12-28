@@ -137,6 +137,21 @@ describe('GenericMongooseStore', () => {
         await expect(new GenericMongooseStore(offline.model).claimConsumeEvent(request)).rejects.toThrow('offline');
     });
 
+    it('claims a known event with the content that is stored', async () => {
+        const stored: EventMessage = {messageId: 'order', payload: {total: 1}, routingKey: 'order.created'};
+        const fake = fakeModel({findOneAndUpdate: [document(stored)]});
+
+        const claim = await new GenericMongooseStore(fake.model).claimPublishEvent({
+            event: {messageId: 'order', payload: {total: 2}},
+            serviceId: 'publisher',
+            instanceId: 'instance-p',
+            leaseDurationMs: 1_000,
+            now: 5_000
+        });
+
+        expect(claim?.event).toEqual(stored);
+    });
+
     it('claims and applies fenced outbox transitions', async () => {
         const fake = fakeModel({
             findOneAndUpdate: [

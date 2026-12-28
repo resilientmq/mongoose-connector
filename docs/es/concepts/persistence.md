@@ -21,6 +21,8 @@ Una reclamación es un `findOneAndUpdate` con upsert. Inserta un evento nuevo co
 
 ## Outbox
 
+Gana el primer contenido guardado con un `messageId`. Si lo publicas otra vez mientras está pendiente, se envía el evento guardado, también en la publicación directa.
+
 Una reclamación cambia el evento a `PUBLISHING`. Puede tomar eventos `PENDING_PUBLICATION` y `PUBLICATION_ERROR` cuyo `nextAttemptAt` haya pasado, y eventos `PUBLISHING` con el lease vencido. Una pasada reclama un documento cada vez, los más antiguos primero por `nextAttemptAt` y `createdAt`.
 
 Una confirmación pasa el evento a `PUBLISHED`. Un fallo lo pasa a `PUBLICATION_ERROR` con la hora del siguiente intento.
