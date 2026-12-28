@@ -22,7 +22,7 @@ Dos publicadores comparten una colección. Da a cada uno su propio `modelName`.
 
 ## Se han cerrado mis otras conexiones de Mongoose
 
-`disconnect()` llama a `mongoose.disconnect()`, que cierra todas las conexiones de la instancia por defecto de Mongoose. Llámalo solo cuando tu aplicación se detenga.
+Por defecto, `disconnect()` llama a `mongoose.disconnect()`, que cierra todas las conexiones de la instancia de Mongoose. Indica `mongo.keepOtherConnections: true` para cerrar solo la conexión por defecto.
 
 ## `[ResilientMQ:Mongoose] Environment not initialized; call setEnvironment() first`
 

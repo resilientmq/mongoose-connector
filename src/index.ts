@@ -13,6 +13,7 @@ export {MongoConnection} from './state/mongo-connection.js';
 export {GenericMongooseStore} from './store/generic-store.js';
 export type {
     EventSerializer,
+    MongoDisconnectOptions,
     MongooseConnectorConfig,
     MongooseConsumerConfig,
     MongoosePublisherConfig,

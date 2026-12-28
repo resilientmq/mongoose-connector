@@ -34,6 +34,19 @@ integration('MongoDB integration', () => {
         await connection.disconnect();
     });
 
+    it('keeps the other connections of the client open when asked to', async () => {
+        const client = new mongoose.Mongoose();
+        const own = new MongoConnection(client);
+        await own.connect(mongodbUrl!);
+        const other = await client.createConnection(mongodbUrl!).asPromise();
+
+        await own.disconnect({keepOtherConnections: true});
+
+        expect(client.connection.readyState).toBe(0);
+        expect(other.readyState).toBe(1);
+        await other.close();
+    });
+
     it('enforces unique message IDs and retrieves ordered pending events', async () => {
         const first: EventMessage = {messageId: 'first', payload: {position: 1}, status: 'PENDING_PUBLICATION'};
         const second: EventMessage = {messageId: 'second', payload: {position: 2}, status: 'PENDING_PUBLICATION'};

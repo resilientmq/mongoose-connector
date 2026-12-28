@@ -3,6 +3,7 @@ export type {
     StoredEventDocument
 } from './event-serializer.js';
 export type {
+    MongoDisconnectOptions,
     MongooseConnectorConfig,
     MongooseConsumerConfig,
     MongoosePublisherConfig,

@@ -93,6 +93,18 @@ describe('MongooseConnector', () => {
         expect(() => connector.createPublisher()).toThrow(/Publisher configuration/);
     });
 
+    it('passes the connection ownership setting and the debug log level through', async () => {
+        const mongo = fakeConnection();
+        const connector = new MongooseConnector(
+            {mongo: {uri: 'mongodb://localhost', keepOtherConnections: true}, rabbit: {}, logLevel: 'debug'},
+            mongo.connection
+        );
+        await connector.disconnect();
+
+        expect(runtime.setLogLevel).toHaveBeenCalledWith('debug');
+        expect(mongo.disconnect).toHaveBeenCalledWith({keepOtherConnections: true});
+    });
+
     it('supports the functional compatibility facade', async () => {
         const mongo = fakeConnection();
         vi.spyOn(MongoConnection, 'getInstance').mockReturnValue(mongo.connection);

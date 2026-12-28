@@ -30,6 +30,20 @@ describe('MongoConnection', () => {
         expect(client.disconnect).toHaveBeenCalledTimes(1);
     });
 
+    it('closes only its own connection when asked to keep the others', async () => {
+        let readyState = 1;
+        const close = vi.fn(async () => { readyState = 0; });
+        const client = {
+            connection: {get readyState() { return readyState; }, close},
+            disconnect: vi.fn()
+        } as unknown as typeof mongoose;
+
+        await new MongoConnection(client).disconnect({keepOtherConnections: true});
+
+        expect(close).toHaveBeenCalledTimes(1);
+        expect(client.disconnect).not.toHaveBeenCalled();
+    });
+
     it('returns one process-wide default manager', () => {
         expect(MongoConnection.getInstance()).toBe(MongoConnection.getInstance());
         expect(MongoConnection.getInstance().client).toBe(mongoose);
