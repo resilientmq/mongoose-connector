@@ -137,4 +137,4 @@ end
 | --- | --- | --- | --- |
 | TC-004 Una parte sin configurar falla | A1 | `test/connector.test.ts:89` | superada |
 | TC-005 Inserciones duplicadas | A2 | `test/store.test.ts:51` | superada |
-| TC-006 Cambios del outbox con fencing | A3, A4 | `test/store.test.ts:140` | superada |
+| TC-006 Cambios del outbox con fencing | A3, A4 | `test/store.test.ts:155` | superada |

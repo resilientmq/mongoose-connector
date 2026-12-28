@@ -137,4 +137,4 @@ end
 | --- | --- | --- | --- |
 | TC-004 A missing runtime fails | A1 | `test/connector.test.ts:89` | passed |
 | TC-005 Duplicate inserts | A2 | `test/store.test.ts:51` | passed |
-| TC-006 Fenced outbox transitions | A3, A4 | `test/store.test.ts:140` | passed |
+| TC-006 Fenced outbox transitions | A3, A4 | `test/store.test.ts:155` | passed |

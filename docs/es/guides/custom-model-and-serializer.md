@@ -76,7 +76,7 @@ export const connector = new MongooseConnector({
 
 - `getStatusField()` da el nombre del campo del estado.
 - Define `getIdentityFilter()` cuando el id no esté en `messageId`.
-- Traduce `type`, `routingKey` y `properties`. La pasada de pendientes publica lo que devuelve `fromStorageFormat()`, así que un campo que omitas se pierde.
+- Traduce `type`, `routingKey` y `properties`. El outbox publica lo que devuelve `fromStorageFormat()`, en la publicación directa y en la pasada de pendientes, así que un campo que omitas se pierde.
 - `fromStorageFormat()` recibe un documento de Mongoose hidratado.
 - Conserva los nombres de los campos de lease. El almacén los lee y escribe directamente.
 - Un modelo de consumidor necesita un índice único sobre `serviceId` y tu id. Uno de publicador, sobre tu id.

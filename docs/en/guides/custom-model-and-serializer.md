@@ -76,7 +76,7 @@ export const connector = new MongooseConnector({
 
 - `getStatusField()` names the field of the status.
 - Define `getIdentityFilter()` when the id is not in `messageId`.
-- Map `type`, `routingKey` and `properties`. The pending pass publishes what `fromStorageFormat()` returns, so a field you drop is lost.
+- Map `type`, `routingKey` and `properties`. The outbox publishes what `fromStorageFormat()` returns, in the direct publication and in the pending pass, so a field you drop is lost.
 - `fromStorageFormat()` receives a hydrated Mongoose document.
 - Keep the lease field names. The store reads and writes them directly.
 - A consumer model needs a unique index on `serviceId` and your id. A publisher model needs a unique index on your id.
