@@ -137,7 +137,7 @@ jobs:
         shell: bash
         run: |
           npm pack --dry-run --json > /tmp/pack.json
-          node -e "const [p]=require('/tmp/pack.json'); const f=p.files.map(x=>x.path); const leaked=f.filter(x=>/^(src|test|coverage|node_modules|\.github)\//.test(x)); if(leaked.length) throw new Error('Unexpected files: '+leaked.join(', ')); for(const required of ['dist/index.js','dist/index.d.ts','docs/compatibility.md']) if(!f.includes(required)) throw new Error('Missing '+required); console.log(p.name, p.version, p.files.length+' files', p.size+' bytes')"
+          node -e "const [p]=require('/tmp/pack.json'); const f=p.files.map(x=>x.path); const leaked=f.filter(x=>/^(src|test|coverage|node_modules|\.github)\//.test(x)); if(leaked.length) throw new Error('Unexpected files: '+leaked.join(', ')); for(const required of ['dist/index.js','dist/index.d.ts','docs/en/reference/compatibility.md']) if(!f.includes(required)) throw new Error('Missing '+required); console.log(p.name, p.version, p.files.length+' files', p.size+' bytes')"
 
       - uses: actions/upload-artifact@v7
         with:
