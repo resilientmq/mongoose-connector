@@ -1,0 +1,12 @@
+{
+  "kind": "package",
+  "slug": "resilientmq-mongoose-connector",
+  "title": {
+    "en": "ResilientMQ Mongoose connector",
+    "es": "Conector Mongoose de ResilientMQ"
+  },
+  "summary": {
+    "en": "MongoDB inbox and outbox for ResilientMQ through Mongoose, with atomic leases, fencing tokens and reusable consumer and publisher.",
+    "es": "Inbox y outbox en MongoDB para ResilientMQ mediante Mongoose, con leases atómicos, tokens de fencing y consumidor y publicador reutilizables."
+  }
+}
