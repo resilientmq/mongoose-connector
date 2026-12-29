@@ -11,10 +11,10 @@ sourceOfTruth: code
 
 | ID | Requirement | Priority | Origin | Confirmed by | Use cases |
 | --- | --- | --- | --- | --- | --- |
-| RF-001 | Claim and record consumed events | Must | code | observed | consumeWithInbox |
-| RF-002 | Store, claim and complete events to publish | Must | code | observed | publishWithOutbox |
-| RF-003 | Accept a model and a serializer of the application | Must | code | observed | useOwnModel |
-| RF-004 | Give default models with their indexes | Must | code | observed | createIndexes |
+| RF-001 | Claim and record consumed events | Must | code | released code | consumeWithInbox |
+| RF-002 | Store, claim and complete events to publish | Must | code | released code | publishWithOutbox |
+| RF-003 | Accept a model and a serializer of the application | Must | code | released code | useOwnModel |
+| RF-004 | Give default models with their indexes | Must | code | released code | createIndexes |
 
 ## Non-functional
 
