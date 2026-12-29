@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.2] - 2026-12-29
+
+### Fixed
+
+- A `Buffer` stored by the default serializer came back as a BSON `Binary`, so an event published
+  from the outbox sent it as a base64 string, unlike a direct publication. It now comes back as a
+  `Buffer`, also for events already stored, and so do the ones in `properties`.
+- The default serializer now stores what `toJSON()` returns, as a direct publication sends it.
+  Before, the fields of the object were stored and published, including the ones `toJSON()` leaves
+  out. Typed arrays other than `Buffer` are stored as an object keyed by index.
+
 ## [3.1.1] - 2026-12-28
 
 ### Fixed

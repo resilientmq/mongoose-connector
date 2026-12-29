@@ -32,6 +32,21 @@ The default collections are `consumer_event_logs` and `publisher_event_logs`, th
 
 The models use `versionKey: false` and `minimize: false`.
 
+## Payloads
+
+The default serializer stores a payload so that publishing it from the outbox sends the same JSON as publishing the event directly.
+
+| In the payload | Stored and read back as |
+|---|---|
+| `Buffer`, `Date` | The same type |
+| An object with a `toJSON()` method, such as a Mongoose document or a `URL` | The result of `toJSON()` |
+| A typed array other than `Buffer`, such as `Uint8Array` | An object keyed by index |
+| A property set to `undefined` | Left out. In an array it is `null` |
+
+A `Map` is the exception: its entries are stored, while a direct publication sends `{}`. Convert it to an object or an array before publishing.
+
+A custom serializer receives the payload as published and returns it as it chooses. Without a conversion, a stored `Buffer` comes back from MongoDB as a BSON `Binary`, which publishes as a base64 string.
+
 ## Indexes
 
 | Index | Role |
