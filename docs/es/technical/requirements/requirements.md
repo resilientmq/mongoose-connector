@@ -11,10 +11,10 @@ sourceOfTruth: code
 
 | ID | Requisito | Prioridad | Origen | Confirmado por | Casos de uso |
 | --- | --- | --- | --- | --- | --- |
-| RF-001 | Reservar y registrar los eventos consumidos | Obligatorio | código | observado | consumeWithInbox |
-| RF-002 | Guardar, reservar y cerrar los eventos a publicar | Obligatorio | código | observado | publishWithOutbox |
-| RF-003 | Admitir un modelo y un serializador de la aplicación | Obligatorio | código | observado | useOwnModel |
-| RF-004 | Dar modelos por defecto con sus índices | Obligatorio | código | observado | createIndexes |
+| RF-001 | Reservar y registrar los eventos consumidos | Obligatorio | código | código publicado | consumeWithInbox |
+| RF-002 | Guardar, reservar y cerrar los eventos a publicar | Obligatorio | código | código publicado | publishWithOutbox |
+| RF-003 | Admitir un modelo y un serializador de la aplicación | Obligatorio | código | código publicado | useOwnModel |
+| RF-004 | Dar modelos por defecto con sus índices | Obligatorio | código | código publicado | createIndexes |
 
 ## No funcionales
 
