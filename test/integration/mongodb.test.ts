@@ -178,6 +178,41 @@ integration('MongoDB integration', () => {
         })).resolves.toBe(true);
     });
 
+    it('publishes a stored payload with the JSON of the event it came from', async () => {
+        class Money {
+            constructor(private readonly cents: number) {}
+            toJSON(): string {
+                return (this.cents / 100).toFixed(2);
+            }
+        }
+        const payloads: unknown[] = [
+            Buffer.from('top'),
+            {nested: {file: Buffer.from('nested')}, files: [Buffer.from('a'), {b: Buffer.alloc(0)}]},
+            {bytes: new Uint8Array([1, 2])},
+            {at: new Date(0), numbers: [1, 1.5, Number.MAX_SAFE_INTEGER, Number.NaN]},
+            {missing: undefined, list: [undefined, 1], nested: {empty: null, list: [null]}},
+            {price: new Money(5), site: new URL('https://example.com')}
+        ];
+
+        for (const [index, payload] of payloads.entries()) {
+            const event: EventMessage = {messageId: `payload-${index}`, payload, status: 'PENDING_PUBLICATION'};
+            await store.saveEvent(event);
+            const claim = await store.claimPublishEvent({
+                event,
+                serviceId: 'orders-publisher',
+                instanceId: 'publisher-a',
+                leaseDurationMs: 1_000,
+                now: 40_000
+            });
+
+            expect(JSON.stringify(claim?.event.payload)).toBe(JSON.stringify(payload));
+            expect(JSON.stringify((await store.getEvent(event))?.payload)).toBe(JSON.stringify(payload));
+        }
+
+        const stored = await store.getEvent({messageId: 'payload-0', payload: null});
+        expect(Buffer.isBuffer(stored?.payload)).toBe(true);
+    });
+
     it('claims an event published again with the content stored first', async () => {
         const first: EventMessage = {
             messageId: 'republished',

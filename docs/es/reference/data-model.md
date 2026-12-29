@@ -32,6 +32,21 @@ Las colecciones por defecto son `consumer_event_logs` y `publisher_event_logs`, 
 
 Los modelos usan `versionKey: false` y `minimize: false`.
 
+## Contenidos
+
+El serializador por defecto guarda el contenido (`payload`) de forma que publicarlo desde el outbox envía el mismo JSON que publicar el evento directamente.
+
+| En el contenido | Se guarda y se lee como |
+|---|---|
+| `Buffer`, `Date` | El mismo tipo |
+| Un objeto con un método `toJSON()`, como un documento de Mongoose o una `URL` | El resultado de `toJSON()` |
+| Un array tipado distinto de `Buffer`, como `Uint8Array` | Un objeto indexado por posición |
+| Una propiedad con `undefined` | No se guarda. En un array es `null` |
+
+Un `Map` es la excepción: sus entradas se guardan, mientras que una publicación directa envía `{}`. Conviértelo en un objeto o un array antes de publicar.
+
+Un serializador propio recibe el contenido tal como se publica y lo devuelve como decida. Sin una conversión, un `Buffer` guardado vuelve de MongoDB como un `Binary` de BSON, que se publica como una cadena en base64.
+
 ## Índices
 
 | Índice | Rol |
