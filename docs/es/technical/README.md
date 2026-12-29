@@ -39,4 +39,3 @@ Cómo está construido `@resilientmq/mongoose-connector`, para quien lo modifica
 - [Modelo de dominio](./domain/README.md) y [glosario](./domain/glossary.md)
 - [Requisitos y casos de uso](./requirements/README.md)
 - Decisiones: [reserva del inbox](./quality/decisions/DEC-001-atomic-inbox-claim.md), [reservas del outbox](./quality/decisions/DEC-002-outbox-claims.md), [propiedad de la conexión](./quality/decisions/DEC-003-connection-ownership.md)
-- [Preguntas abiertas](./quality/open-questions.md)

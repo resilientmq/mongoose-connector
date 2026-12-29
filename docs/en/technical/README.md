@@ -39,4 +39,3 @@ How `@resilientmq/mongoose-connector` is built, for whoever changes it. It cover
 - [Domain model](./domain/README.md) and [glossary](./domain/glossary.md)
 - [Requirements and use cases](./requirements/README.md)
 - Decisions: [inbox claim](./quality/decisions/DEC-001-atomic-inbox-claim.md), [outbox claims](./quality/decisions/DEC-002-outbox-claims.md), [connection ownership](./quality/decisions/DEC-003-connection-ownership.md)
-- [Open questions](./quality/open-questions.md)
